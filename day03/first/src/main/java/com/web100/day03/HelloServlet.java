@@ -18,7 +18,7 @@ public class HelloServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException {
         response.setContentType("text/html; charset=UTF-8");
         String now = LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm:ss"));
-
+                    // 서울기준
         PrintWriter out = response.getWriter();
         out.println("<!DOCTYPE html>");
         out.println("<html lang=\"ko\"><head><meta charset=\"UTF-8\"><title>Hello</title></head><body>");
