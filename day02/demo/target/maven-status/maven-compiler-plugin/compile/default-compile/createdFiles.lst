@@ -1,3 +1,10 @@
-HelloServlet.class
 GreetServerlet.class
+SharedFieldServlet.class
+KorServlet.class
 LifeCycleServlet.class
+EchoServlet.class
+InfoServlet.class
+EncodingServelet.class
+ParamServlet.class
+MappingServlet.class
+HelloServlet.class

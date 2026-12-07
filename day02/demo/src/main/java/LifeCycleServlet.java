@@ -6,7 +6,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-@WebServlet("/life")
+@WebServlet ("/life")
 public class LifeCycleServlet extends HttpServlet{
     
     private int count = 0;
