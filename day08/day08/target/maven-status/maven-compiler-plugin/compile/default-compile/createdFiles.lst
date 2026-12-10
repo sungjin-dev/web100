@@ -1,6 +1,10 @@
-AppListener.class
 FileListServlet.class
 FileStore.class
+MemoApiServlet.class
+UploadedFile.class
+AppListener.class
+MemoStore.class
 Html.class
 UploadServlet.class
-UploadedFile.class
+Memo.class
+Json.class
