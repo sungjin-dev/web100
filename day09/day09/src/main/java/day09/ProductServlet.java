@@ -12,10 +12,10 @@ import java.util.List;
 @WebServlet("/products")
 public class ProductServlet extends HttpServlet {
 private static final List<Product> PRODUCTS = List.of(
-new Product(1, "기계식 키보드", 89000, 12),
-new Product(2, "무선 마우스", 32000, 0),
-new Product(3, "27인치 모니터", 259000, 5),
-new Product(4, "USB 허브", 19000, 30));
+new Product(1, "태블릿", 189000, 9),
+new Product(2, "로지텍 마우스", 32000, 3),
+new Product(3, "기계식 키보드", 59000, 5),
+new Product(4, "외장하드", 119000, 10));
 @Override
 protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 String q = request.getParameter("q");

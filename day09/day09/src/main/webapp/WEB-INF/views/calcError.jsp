@@ -8,18 +8,18 @@
 </head>
 <body>
     <h1>계산할 수 없습니다.</h1>
-    <% if (a || b == "abc") { %>
-        <p>오류 종류 : <%= exception.getClass().getSimpleName() %></p>
-        <p>a와 b에 숫자를 넣어주세요.</p>
+    <% if (a == null || a.isBlank() || b == null || b.isBlank()) { %>
+        <p>입력 오류</p>
+        <p>a와 b에 값을 입력해주세요.</p>
+
+    <% } else if (!a.matches("-?[0-9]+")) { %>
+        <p>오류 종류 : NumberFormatException</p>
+        <p>a와 b에 반드시 숫자를 입력해주세요.</p>
+
+    <% } else if (b == 0) { %>
+        <p>오류 종류 : ArithmeticException</p>
+        <p>0으로 나눌 수 없습니다.</p>
     <% } %>
-    <% else if (b == 0) { %>
-        <p>오류 종류 : <%= exception.getClass().getSimpleName() %></p>
-        <p>b는 0이 아니어야 합니다.</p> 
-    <% } %> 
-    <% else if (a != null && !a.isBlank() || b != null && !b.isBlank()) { %>
-        <p>오류 종류 : <%= exception.getClass().getSimpleName() %></p>
-        <p>a, b에 값을 넣어주세요</p>
-    <% } %> 
 </body>
 </html>
 
