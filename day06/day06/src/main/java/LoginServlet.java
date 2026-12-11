@@ -40,7 +40,7 @@ public class LoginServlet extends HttpServlet{
     private void render(HttpServletResponse response, String id, String redirect, String msg) throws IOException {
         response.setContentType("text/html; charset=UTF-8");
         PrintWriter out = response.getWriter();
-         out.println("<!DOCTYPE html><html lang=\"ko\"><head><meta charset=\"UTF-8\"><title>로그인</title></head><body>");
+        out.println("<!DOCTYPE html><html lang=\"ko\"><head><meta charset=\"UTF-8\"><title>로그인</title></head><body>");
         out.println("<h1>로그인</h1><p class=\"msg\">" + Html.escape(msg) + "</p>");
         out.println("<form action=\"login\" method=\"post\">");
         out.println("<input type=\"hidden\" name=\"redirect\" value=\"" + Html.escape(redirect) + "\">");
