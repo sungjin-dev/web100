@@ -1,0 +1,9 @@
+com\web\BookStore.class
+com\web\UploadedFile.class
+com\web\AppListener.class
+com\web\Book.class
+com\web\BookCreateServlet.class
+com\web\BookDetailServlet.class
+com\web\FileStore.class
+com\web\BookCoverCreateServlet.class
+com\web\BookListServlet.class
