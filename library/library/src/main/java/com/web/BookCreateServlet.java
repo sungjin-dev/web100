@@ -3,7 +3,6 @@ package com.web;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.UUID;
 
 import jakarta.servlet.ServletException;
@@ -61,15 +60,14 @@ public class BookCreateServlet extends HttpServlet{
         String title = request.getParameter("title");
         String author = request.getParameter("author");
         String publisher = request.getParameter("publisher");
-        String price = request.getParameter("price");
+        String priceStr = request.getParameter("price");
         String description = request.getParameter("description");
         String date = request.getParameter("date");
-        Path path = store.dir();
-        
+       
         title = (title == null) ? "" : title.trim();
         author = (author == null) ? "" : author.trim();
         publisher = (publisher == null) ? "" : publisher.trim();
-        price = (price == null) ? "" : price.trim();
+        priceStr = (priceStr == null) ? "" : priceStr.trim();
         description = (description == null) ? "" : description.trim();
         date = (date == null) ? "" : date.trim();
 
@@ -79,41 +77,37 @@ public class BookCreateServlet extends HttpServlet{
             errMsg = "저자를 입력하세요.";
         } else if (publisher.isBlank()) {
             errMsg = "이메일을 입력하세요.";
-        } else if (price.isBlank() || price.matches("^[0-9]$")) {
+        } else if (!priceStr.matches("[0-9]{1,9}")) {
             errMsg = "숫자를 입력해주세요.";
         } else if (description.isBlank()) {
             errMsg = "설명을 입력하세요.";
         } else if (date.isBlank()) {
             errMsg = "등록일을 입력하세요.";
-        } else if (store().hasTitle(title)){
-            errMsg = "이미 존재하는 책입니다. 다른 도서를 입력해주세요.";
-        }
-        
+        } 
+
+        int price = Integer.parseInt(priceStr);
+
         request.setAttribute("title", title);
         request.setAttribute("author", author);
         request.setAttribute("publisher", publisher);
         request.setAttribute("price", price);
         request.setAttribute("description", description);
         request.setAttribute("date", date);
-        request.setAttribute("origin_fileName", origin_fileName);
-        request.setAttribute("saved_fileName", saved_fileName);
-        request.setAttribute("path", path);
 
         if (!errMsg.isBlank()) {
             request.setAttribute("errMsg", errMsg);
             request.getRequestDispatcher("/WEB-INF/views/bookForm.jsp").forward(request, response);
             return ;
         }
+
+        price = Integer.parseInt("price");
         
-        store().add(title, author, publisher, price, description, date, saved_fileName, origin_fileName);
-    
+        Book book = new Book(title, author, publisher, price, description, date, saved_fileName, origin_fileName);
+        Management<Book> manager = new DBbookManager();
+        manager.addItem(book);
+
         response.sendRedirect(request.getContextPath() + "/books");
     }
-
-    private BookStore store() {
-        return (BookStore) getServletContext().getAttribute("bookStore");
-    }
-
     private String imageExtension(Part part) throws IOException {
         byte[] head = new byte[8];
         int n;

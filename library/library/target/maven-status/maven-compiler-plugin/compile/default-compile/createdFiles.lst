@@ -1,9 +1,13 @@
-com\web\BookStore.class
-com\web\UploadedFile.class
+com\web\DBconnector.class
 com\web\AppListener.class
+com\web\BookImageServlet.class
+com\web\BookStore.class
+com\web\Management.class
+com\web\UploadedFile.class
 com\web\Book.class
 com\web\BookCreateServlet.class
-com\web\BookImageServlet.class
+com\web\Config.class
 com\web\BookDetailServlet.class
 com\web\FileStore.class
 com\web\BookListServlet.class
+com\web\DBbookManager.class

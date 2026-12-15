@@ -12,7 +12,7 @@
 <body>
     <h1>도서 세부 설명</h1>
 
-<img src="${pageContext.request.contextPath}/books/image?name=${book.saved_fileName}">">
+<img src="${pageContext.request.contextPath}/books/image?name=${book.saved_fileName}">
 
 <table>
 <tr><th>번호</th><th>제목</th><th>저자</th><th>출판사</th><th>가격</th><th>설명</th><th>등록일</th></tr>

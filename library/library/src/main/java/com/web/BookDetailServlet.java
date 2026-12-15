@@ -12,10 +12,12 @@ import jakarta.servlet.http.HttpServletResponse;
 public class BookDetailServlet extends HttpServlet{
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-    
+        
+        Management<Book> manager = new DBbookManager();
+
         Book book = null;
         try {
-            book = store().findById(Integer.parseInt(request.getParameter("id")));
+            book = manager.findById(Integer.parseInt(request.getParameter("id")));
         } catch (NumberFormatException e) {
             book = null;
         }
@@ -27,8 +29,5 @@ public class BookDetailServlet extends HttpServlet{
         request.getRequestDispatcher("/WEB-INF/views/bookDetail.jsp").forward(request, response);
         return;
     } 
-    private BookStore store() {
-        return (BookStore) getServletContext().getAttribute("bookStore");
-    }  
 }
         

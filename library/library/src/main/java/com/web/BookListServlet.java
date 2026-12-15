@@ -14,12 +14,12 @@ public class BookListServlet extends HttpServlet{
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         
+        Management<Book> manager = new DBbookManager();
+
         String q = request.getParameter("q");
         
-        request.setAttribute("books", store().findAll(q));
+        request.setAttribute("books", manager.findAll(q));
         request.getRequestDispatcher("/WEB-INF/views/bookList.jsp").forward(request, response);
     }  
-    private BookStore store() {
-        return (BookStore) getServletContext().getAttribute("bookStore");
-    }  
-}
+}  
+

@@ -22,6 +22,5 @@ public class AppListener implements ServletContextListener{
             throw new UncheckedIOException("업로드 폴더를 만들 수 없습니다: " + dir, e);
         }
         ctx.setAttribute("fileStore", new FileStore(dir));
-        ctx.setAttribute("bookStore", new BookStore());
     } 
 }
