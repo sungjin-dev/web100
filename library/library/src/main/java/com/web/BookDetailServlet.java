@@ -26,7 +26,7 @@ public class BookDetailServlet extends HttpServlet{
         request.setAttribute("book", book);
         request.getRequestDispatcher("/WEB-INF/views/bookDetail.jsp").forward(request, response);
         return;
-    }
+    } 
     private BookStore store() {
         return (BookStore) getServletContext().getAttribute("bookStore");
     }  

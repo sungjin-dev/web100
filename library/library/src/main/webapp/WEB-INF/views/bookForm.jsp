@@ -24,32 +24,21 @@
         <p style="color:red"><c:out value="${errMsg}"/></p>
     </c:if>
     
-    <form action="${pageContext.request.contextPath}/books/new" method="post">
-        <p>제목</p>
-        <input type="text" name="title" value="<c:out value='${title}'/>">
-        <p>저자</p>
-        <input type="text" name="author" value="<c:out value='${author}'/>">
-        <p>출판사</p>
-        <input type="text" name="publisher" value="<c:out value='${publisher}'/>">
-        <p>가격</p>
-        <input type="text" name="price" value="<c:out value='${price}'/>">
-        <p>설명</p>
-        <input type="text" name="description" value="<c:out value='${description}'/>">
-        <p>등록일</p>
-        <input type="text" name="date" value="<c:out value='${date}'/>">
-
-        <a href="${pageContext.request.contextPath}/books/new-cover">Upload</a>
-       
-
-        <p><button type="submit">가입</button></p>
-    </form>    
+    <h2>내용 입력하기</h2>
+    <form action="${pageContext.request.contextPath}/books/new" method="post" enctype="multipart/form-data">
+        <p>제목 : <input type="text" name="title" value="<c:out value='${title}'/>"></p>
+        
+        <p>저자 : <input type="text" name="author" value="<c:out value='${author}'/>"></p>
+        
+        <p>출판사 : <input type="text" name="publisher" value="<c:out value='${publisher}'/>"></p>
+        
+        <p>가격 : <input type="text" name="price" value="<c:out value='${price}'/>"></p>
+        
+        <p>설명 : <input type="text" name="description" value="<c:out value='${description}'/>"></p>
+        
+        <p>등록일 : <input type="text" name="date" value="<c:out value='${date}'/>"></p>
+        
+        <p>파일 (PNG · JPG, 2MB 이하) <input type="file" name="coverImage" accept="image/*"> </p>
+        <p><button type="submit">올리기</button></p>
 </body>
 </html>
-
-  <h1>이미지 올리기</h1><p class=\"msg\">" + Html.escape(msg) + "</p>");
-<form action=\"upload\" method=\"post\" enctype=\"multipart/form-data\">");
-"<p>제목 <input name=\"title\"></p>");
- <p>파일 <input type=\"file\" name=\"image\" accept=\"image/png,image/jpeg\"> (PNG · JPG, 2MB 이
-하)</p>");
-out.println("<p><button type=\"submit\">올리기</button></p></form>");
-out.println("<p><a href=\"files\">올린 이미지 보기</a></p></body></html>");

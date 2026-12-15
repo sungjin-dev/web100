@@ -3,6 +3,7 @@ package com.web;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.UUID;
 
 import jakarta.servlet.ServletException;
@@ -16,11 +17,11 @@ import jakarta.servlet.http.Part;
 @WebServlet("/books/new")
 @MultipartConfig(fileSizeThreshold = 1024 * 1024, maxFileSize = 2 * 1024 * 1024, maxRequestSize = 5 * 1024 * 1024)
 public class BookCreateServlet extends HttpServlet{
+
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         request.getRequestDispatcher("/WEB-INF/views/bookForm.jsp").forward(request, response);
     }
-
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         
@@ -32,7 +33,7 @@ public class BookCreateServlet extends HttpServlet{
 
         try {
             img_title = request.getParameter("img_title");
-            part = request.getPart("image");
+            part = request.getPart("coverImage");
         } catch (IllegalStateException e) {
             response.setStatus(HttpServletResponse.SC_REQUEST_ENTITY_TOO_LARGE);
             errMsg = "파일은 2MB 이하만 올릴 수 있습니다.";
@@ -56,7 +57,6 @@ public class BookCreateServlet extends HttpServlet{
         String origin_fileName = part.getSubmittedFileName();
         origin_fileName = origin_fileName.substring(Math.max(origin_fileName.lastIndexOf('/'), origin_fileName.lastIndexOf('\\')) +1);
         store.add(new UploadedFile(saved_fileName, origin_fileName, img_title == null? "" : img_title.trim(), part.getSize()));
-        response.sendRedirect(request.getContextPath() + "/files");
 
         String title = request.getParameter("title");
         String author = request.getParameter("author");
@@ -64,6 +64,7 @@ public class BookCreateServlet extends HttpServlet{
         String price = request.getParameter("price");
         String description = request.getParameter("description");
         String date = request.getParameter("date");
+        Path path = store.dir();
         
         title = (title == null) ? "" : title.trim();
         author = (author == null) ? "" : author.trim();
@@ -96,6 +97,7 @@ public class BookCreateServlet extends HttpServlet{
         request.setAttribute("date", date);
         request.setAttribute("origin_fileName", origin_fileName);
         request.setAttribute("saved_fileName", saved_fileName);
+        request.setAttribute("path", path);
 
         if (!errMsg.isBlank()) {
             request.setAttribute("errMsg", errMsg);
@@ -103,7 +105,7 @@ public class BookCreateServlet extends HttpServlet{
             return ;
         }
         
-        store().add(title, author, publisher, price, description, date);
+        store().add(title, author, publisher, price, description, date, saved_fileName, origin_fileName);
     
         response.sendRedirect(request.getContextPath() + "/books");
     }

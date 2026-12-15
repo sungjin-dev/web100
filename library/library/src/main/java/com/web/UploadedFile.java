@@ -28,6 +28,4 @@ public class UploadedFile {
     public long getSize() {
         return size;
     }
-
-    
 }
